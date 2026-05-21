@@ -906,6 +906,56 @@ body {
   margin-bottom: 0;
 }
 
+/* 发帖位置选择器 */
+.form-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-location label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.form-location select {
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-family: var(--font-stack);
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 45, 149, 0.25);
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  /* 自定义下拉箭头 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff2d95' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+}
+
+.form-location select:focus {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.2);
+}
+
+.form-location select:hover {
+  border-color: var(--neon-pink);
+  background: rgba(255, 45, 149, 0.08);
+}
+
+.form-location select option {
+  background: #1a1a2e;
+  color: var(--text-primary);
+}
+
 .wall-form input,
 .wall-form textarea {
   flex: 1;
@@ -1065,6 +1115,49 @@ body {
   font-size: 1.1rem;
   padding: 60px 0;
   opacity: 0.6;
+}
+
+/* ==================== Section 内漂浮便利贴容器 ==================== */
+.section-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none; /* 容器本身不拦截事件，便利贴自己可交互 */
+}
+
+/* section 内漂浮的便利贴 — 绝对定位、可拖动 */
+.section-notes .sticky-note {
+  position: absolute;
+  pointer-events: auto; /* 便利贴本身可交互 */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: box-shadow 0.3s ease, z-index 0.1s ease;
+  z-index: 10;
+}
+
+.section-notes .sticky-note:hover {
+  transform: scale(1.08) rotate(0deg) !important;
+  z-index: 200 !important;
+  box-shadow:
+    4px 12px 30px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 45, 149, 0.2);
+}
+
+.section-notes .sticky-note:active {
+  cursor: grabbing;
+}
+
+/* 拖动中的便利贴 */
+.section-notes .sticky-note.dragging {
+  cursor: grabbing;
+  z-index: 999 !important;
+  transform: scale(1.05) rotate(0deg) !important;
+  box-shadow:
+    6px 16px 40px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(0, 229, 255, 0.25);
+  opacity: 0.92;
+  transition: none; /* 拖动时不要过渡，跟随鼠标 */
 }
 
 /* ==================== 管理后台页面样式 ==================== */
@@ -1464,6 +1557,14 @@ body {
     flex-direction: column;
     gap: 12px;
     align-items: stretch;
+  }
+
+  .form-location {
+    justify-content: center;
+  }
+
+  .form-location select {
+    flex: 1;
   }
 
   .btn-neon {

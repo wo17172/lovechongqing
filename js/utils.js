@@ -153,6 +153,29 @@
   /* ==================== 便利贴数据操作 ==================== */
 
   /**
+   * 发帖位置映射表
+   * 每个位置对应一个 section ID 和中文标签
+   */
+  CQ.LOCATIONS = {
+    eat:   { section: 'section-eat',   label: '🍲 吃在重庆' },
+    drink: { section: 'section-drink', label: '🍵 喝在重庆' },
+    play:  { section: 'section-play',  label: '🎡 玩在重庆' },
+    fun:   { section: 'section-fun',   label: '🚠 乐在重庆' },
+    wall:  { section: 'section-wall',  label: '📝 留言墙' }
+  };
+
+  /**
+   * 为 section 内的便利贴生成随机位置（百分比，避开边缘 5%~90%）
+   * @returns {{ posX: number, posY: number }}
+   */
+  CQ.randomNotePosition = function () {
+    return {
+      posX: Math.floor(Math.random() * 81) + 5,  // 5% ~ 85%
+      posY: Math.floor(Math.random() * 81) + 5   // 5% ~ 85%
+    };
+  };
+
+  /**
    * 获取所有便利贴数据
    * @returns {Array} 便利贴数组
    */
@@ -162,16 +185,24 @@
 
   /**
    * 添加一条新便利贴
-   * @param {object} note - { author, title, content }
+   * @param {object} note - { author, title, content, location }
    * @returns {object|null} 添加成功返回完整的 note 对象，失败返回 null
    */
   CQ.addNote = function (note) {
     var notes = CQ.getNotes();
+    var loc = note.location || 'wall';
+    // 如果位置无效，默认使用留言墙
+    if (!CQ.LOCATIONS[loc]) { loc = 'wall'; }
+    // section 类型的便利贴生成随机初始位置
+    var pos = (loc === 'wall') ? { posX: null, posY: null } : CQ.randomNotePosition();
     var newNote = {
       id: Date.now().toString(36) + Math.random().toString(36).substr(2, 6),
       author: CQ.escapeHTML(note.author.trim()),
       title: CQ.escapeHTML(note.title.trim()),
       content: CQ.escapeHTML(note.content.trim()),
+      location: loc,
+      posX: pos.posX,
+      posY: pos.posY,
       color: CQ.randomNoteColor(),
       rotate: (Math.random() * 10 - 5).toFixed(1), // -5° 到 5° 随机旋转
       createdAt: Date.now()
@@ -191,6 +222,25 @@
     var filtered = notes.filter(function (n) { return n.id !== id; });
     if (filtered.length === notes.length) { return false; } // 未找到
     return CQ.storageSet(CQ.STORAGE_KEYS.NOTES, filtered);
+  };
+
+  /**
+   * 更新便利贴的拖动位置
+   * @param {string} id - 便利贴 ID
+   * @param {number} posX - 左侧百分比 (0~100)
+   * @param {number} posY - 顶部百分比 (0~100)
+   * @returns {boolean}
+   */
+  CQ.updateNotePosition = function (id, posX, posY) {
+    var notes = CQ.getNotes();
+    for (var i = 0; i < notes.length; i++) {
+      if (notes[i].id === id) {
+        notes[i].posX = posX;
+        notes[i].posY = posY;
+        return CQ.storageSet(CQ.STORAGE_KEYS.NOTES, notes);
+      }
+    }
+    return false;
   };
 
   /**

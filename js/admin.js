@@ -200,11 +200,18 @@
 
     var html = '';
     notes.forEach(function (note) {
+      // 获取位置标签
+      var locLabel = '';
+      if (note.location && CQ.LOCATIONS[note.location]) {
+        locLabel = CQ.LOCATIONS[note.location].label;
+      } else {
+        locLabel = '📝 留言墙';
+      }
       html += '' +
         '<div class="admin-note-item" data-id="' + note.id + '">' +
           '<div class="note-info">' +
             '<strong>' + note.title + '</strong>' +
-            '<span>' + note.author + ' · ' + CQ.formatTime(note.createdAt) + '</span>' +
+            '<span>' + note.author + ' · ' + locLabel + ' · ' + CQ.formatTime(note.createdAt) + '</span>' +
           '</div>' +
           '<button class="btn-delete" data-id="' + note.id + '">删除</button>' +
         '</div>';

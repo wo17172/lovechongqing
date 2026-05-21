@@ -86,6 +86,15 @@
   var $noteContent = $('#noteContent');
   var isAdminMode = CQ.isAdminLoggedIn();
 
+  // 位置到容器的映射
+  var locationContainers = {
+    eat:   '#notes-eat',
+    drink: '#notes-drink',
+    play:  '#notes-play',
+    fun:   '#notes-fun',
+    wall:  '#noteWall'
+  };
+
   // 字数统计
   $noteContent.on('input', function () {
     var len = $(this).val().length;
@@ -104,9 +113,9 @@
     var author = $('#noteAuthor').val().trim();
     var title = $('#noteTitle').val().trim();
     var content = $noteContent.val().trim();
+    var location = $('#noteLocation').val() || 'wall';
 
     if (!author || !title) {
-      // 简单的必填校验
       if (!author) { $('#noteAuthor').css('border-color', '#ff4444').focus(); }
       if (!title) { $('#noteTitle').css('border-color', '#ff4444'); }
       setTimeout(function () {
@@ -121,9 +130,8 @@
       alert(storageCheck.warningMsg + '\n\n请通知管理员清理数据。');
     }
 
-    var note = CQ.addNote({ author: author, title: title, content: content });
+    var note = CQ.addNote({ author: author, title: title, content: content, location: location });
     if (note) {
-      // 如果存储警告触发，再提醒一次
       if (storageCheck.isNearLimit) {
         alert(storageCheck.warningMsg + '\n\n请通知管理员清理数据。');
       }
@@ -131,20 +139,61 @@
       $noteForm[0].reset();
       $charCount.text('0 / 200');
       $('#noteAuthor, #noteTitle').css('border-color', '');
+
+      // 如果发帖位置不是留言墙，自动滚动到对应 Section
+      if (location !== 'wall') {
+        var targetSection = CQ.LOCATIONS[location] && CQ.LOCATIONS[location].section;
+        if (targetSection) {
+          var $target = $('#' + targetSection);
+          if ($target.length) {
+            setTimeout(function () {
+              $('html, body').animate({ scrollTop: $target.offset().top }, 600, 'swing');
+            }, 300);
+          }
+        }
+      }
     } else {
       alert('留言存储失败，localStorage 可能已满，请联系管理员清理数据。');
     }
   });
 
   /**
-   * 渲染单条便利贴到墙上
+   * 根据便利贴的 location 获取对应的容器
+   * @param {object} note
+   * @returns {jQuery} 容器 jQuery 对象
+   */
+  function getNoteContainer(note) {
+    var loc = note.location || 'wall';
+    var selector = locationContainers[loc] || '#noteWall';
+    return $(selector);
+  }
+
+  /**
+   * 渲染单条便利贴
    * @param {object} note - 便利贴数据对象
    * @param {boolean} prepend - 是否插入到最前面（新留言）
+   * @param {boolean} animate - 是否播放入场动画（默认 true）
    */
-  function renderNote(note, prepend) {
+  function renderNote(note, prepend, animate) {
+    if (animate === undefined) { animate = true; }
+
+    var styleAttr = '';
+    var $container = getNoteContainer(note);
+
+    if (note.location && note.location !== 'wall') {
+      // Section 漂浮便利贴 — 使用绝对定位百分比
+      var posX = note.posX != null ? note.posX : 20;
+      var posY = note.posY != null ? note.posY : 20;
+      styleAttr = 'style="left:' + posX + '%; top:' + posY + '%; ' +
+        '--note-rotate:' + note.rotate + 'deg; transform: rotate(' + note.rotate + 'deg);"';
+    } else {
+      // 留言墙便利贴 — 使用相对布局和 flex
+      styleAttr = 'style="--note-rotate:' + note.rotate + 'deg; transform: rotate(' + note.rotate + 'deg);"';
+    }
+
     var $note = $(
       '<div class="sticky-note color-' + note.color + '" data-id="' + note.id + '" ' +
-      'style="--note-rotate:' + note.rotate + 'deg; transform: rotate(' + note.rotate + 'deg);">' +
+      'data-location="' + (note.location || 'wall') + '" ' + styleAttr + '>' +
         '<div class="note-author">' + note.author + '</div>' +
         '<div class="note-title">' + (note.title || '') + '</div>' +
         '<div class="note-content">' + (note.content || '') + '</div>' +
@@ -158,55 +207,157 @@
       $note.addClass('admin-mode');
     }
 
+    // 禁用入场动画
+    if (!animate) {
+      $note.css('animation', 'none');
+    }
+
     // 删除按钮事件
-    $note.find('.note-delete').on('click', function (e) {
-      e.stopPropagation();
+    $note.find('.note-delete').on('click', function (ev) {
+      ev.stopPropagation();
       if (confirm('确定要删除这条留言吗？')) {
         var noteId = $note.data('id');
         CQ.deleteNote(noteId);
         $note.addClass('removing');
         setTimeout(function () {
           $note.remove();
-          updateEmptyState();
+          updateAllEmptyStates();
         }, 300);
       }
     });
 
-    if (prepend) {
-      $noteWall.prepend($note);
-    } else {
-      $noteWall.append($note);
+    // Section 便利贴绑定拖动事件
+    if (note.location && note.location !== 'wall') {
+      bindDragEvents($note[0], $container[0], note.id);
     }
 
-    updateEmptyState();
+    if (prepend) {
+      $container.prepend($note);
+    } else {
+      $container.append($note);
+    }
+
+    updateAllEmptyStates();
   }
 
+  /* ==================== 拖动功能 ==================== */
+
   /**
-   * 更新空状态提示
+   * 为便利贴 DOM 元素绑定鼠标/触摸拖动事件
+   * @param {HTMLElement} el - 便利贴 DOM 元素
+   * @param {HTMLElement} container - 容器 DOM 元素（用于计算百分比）
+   * @param {string} noteId - 便利贴 ID
    */
-  function updateEmptyState() {
-    var $existing = $noteWall.find('.empty-notes');
+  function bindDragEvents(el, container, noteId) {
+    var startX, startY, origLeft, origTop;
+    var $el = $(el);
+    var isDragging = false;
+    var hasMoved = false;
+
+    // 鼠标事件
+    $el.on('mousedown', function (e) {
+      if ($(e.target).closest('.note-delete').length) { return; } // 点击删除按钮时不拖动
+      e.preventDefault();
+      startDrag(e.clientX, e.clientY);
+    });
+
+    // 触摸事件
+    $el.on('touchstart', function (e) {
+      if ($(e.target).closest('.note-delete').length) { return; }
+      var touch = e.originalEvent.touches[0];
+      startDrag(touch.clientX, touch.clientY);
+    });
+
+    function startDrag(clientX, clientY) {
+      isDragging = true;
+      hasMoved = false;
+      $el.addClass('dragging');
+      startX = clientX;
+      startY = clientY;
+      origLeft = $el[0].offsetLeft;
+      origTop = $el[0].offsetTop;
+    }
+
+    // 全局移动和释放事件
+    $(document).on('mousemove', function (e) {
+      if (!isDragging) { return; }
+      e.preventDefault();
+      doDrag(e.clientX, e.clientY);
+    });
+
+    $(document).on('touchmove', function (e) {
+      if (!isDragging) { return; }
+      var touch = e.originalEvent.touches[0];
+      doDrag(touch.clientX, touch.clientY);
+    });
+
+    $(document).on('mouseup touchend', function () {
+      if (!isDragging) { return; }
+      isDragging = false;
+      $el.removeClass('dragging');
+
+      // 拖动结束后保存位置
+      if (hasMoved) {
+        var containerW = container.clientWidth;
+        var containerH = container.clientHeight;
+        var leftPct = containerW > 0 ? Math.round($el[0].offsetLeft / containerW * 100) : 0;
+        var topPct = containerH > 0 ? Math.round($el[0].offsetTop / containerH * 100) : 0;
+        // 限制在 2%~92% 之间，防止拖出可视区
+        leftPct = Math.max(2, Math.min(92, leftPct));
+        topPct = Math.max(2, Math.min(92, topPct));
+        $el.css({ left: leftPct + '%', top: topPct + '%' });
+        CQ.updateNotePosition(noteId, leftPct, topPct);
+      }
+    });
+
+    function doDrag(clientX, clientY) {
+      var dx = clientX - startX;
+      var dy = clientY - startY;
+      if (Math.abs(dx) < 3 && Math.abs(dy) < 3) { return; } // 防止微动手误触发
+      hasMoved = true;
+      var newLeft = origLeft + dx;
+      var newTop = origTop + dy;
+      $el.css({ left: newLeft + 'px', top: newTop + 'px' });
+    }
+  }
+
+  /* ==================== 空状态与加载 ==================== */
+
+  /**
+   * 更新所有容器的空状态提示
+   */
+  function updateAllEmptyStates() {
+    // 留言墙空状态
+    var $existingWall = $noteWall.find('.empty-notes');
     if ($noteWall.children('.sticky-note').length === 0) {
-      if (!$existing.length) {
+      if (!$existingWall.length) {
         $noteWall.append('<p class="empty-notes">还没有留言，快来贴上你的山城记忆吧！📌</p>');
       }
     } else {
-      $existing.remove();
+      $existingWall.remove();
     }
+
+    // 各 Section 空状态（不显示提示，保持透明看不到即可）
+    // section-notes 为空时不需要特殊处理，本身就是透明的
   }
 
   /**
-   * 加载所有便利贴
+   * 加载所有便利贴到各自的位置容器
    */
   function loadAllNotes() {
-    $noteWall.empty();
+    // 清空所有容器
+    $.each(locationContainers, function (key, selector) {
+      $(selector).empty();
+    });
+
     var notes = CQ.getNotes();
     if (notes.length === 0) {
       $noteWall.append('<p class="empty-notes">还没有留言，快来贴上你的山城记忆吧！📌</p>');
       return;
     }
+
     notes.forEach(function (note) {
-      renderNote(note, false);
+      renderNote(note, false, false);
     });
   }
 
@@ -216,9 +367,9 @@
   function toggleAdminMode() {
     isAdminMode = CQ.isAdminLoggedIn();
     if (isAdminMode) {
-      $noteWall.find('.sticky-note').addClass('admin-mode');
+      $('.sticky-note').addClass('admin-mode');
     } else {
-      $noteWall.find('.sticky-note').removeClass('admin-mode');
+      $('.sticky-note').removeClass('admin-mode');
     }
   }
 
