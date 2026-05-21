@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - 我心中的重庆</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 使用系统自带中文字体，避免 Google Fonts 被墙导致加载超时 -->
+  <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body class="admin-body">
+
+  <!-- 管理后台粒子背景 -->
+  <canvas id="adminCanvas"></canvas>
+
+  <div class="admin-wrapper">
+
+    <!-- 返回首页链接 -->
+    <a href="index.html" class="back-home">← 返回首页</a>
+
+    <!-- ==================== 登录面板 ==================== -->
+    <div class="admin-panel" id="loginPanel">
+      <div class="admin-header">
+        <h1><span class="title-neon">管理员</span>登录</h1>
+        <p>请输入管理员账号和密码</p>
+      </div>
+      <form id="loginForm" class="admin-form">
+        <div class="input-group">
+          <label for="loginUser">用户名</label>
+          <input type="text" id="loginUser" placeholder="请输入用户名" required autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="loginPass">密码</label>
+          <input type="password" id="loginPass" placeholder="请输入密码" required autocomplete="off">
+        </div>
+        <div class="form-error" id="loginError"></div>
+        <button type="submit" class="btn-neon">
+          <span>🔐 登 录</span>
+          <i></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- ==================== 管理面板 ==================== -->
+    <div class="admin-panel" id="dashboardPanel" style="display:none;">
+      <div class="admin-header">
+        <h1><span class="title-neon">管理</span>后台</h1>
+        <p>欢迎回来，<strong id="adminName"></strong></p>
+      </div>
+
+      <!-- 修改密码 -->
+      <div class="admin-section">
+        <h3>🔑 修改管理员密码</h3>
+        <form id="changePasswordForm" class="admin-form">
+          <div class="input-group">
+            <label for="oldPass">当前密码</label>
+            <input type="password" id="oldPass" placeholder="请输入当前密码" required autocomplete="off">
+          </div>
+          <div class="input-group">
+            <label for="newPass">新密码</label>
+            <input type="password" id="newPass" placeholder="请输入新密码" minlength="4" required autocomplete="off">
+          </div>
+          <div class="input-group">
+            <label for="confirmPass">确认新密码</label>
+            <input type="password" id="confirmPass" placeholder="请再次输入新密码" minlength="4" required autocomplete="off">
+          </div>
+          <div class="form-error" id="passwordError"></div>
+          <div class="form-success" id="passwordSuccess"></div>
+          <button type="submit" class="btn-neon btn-sm">
+            <span>💾 保存修改</span>
+            <i></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- 留言管理 -->
+      <div class="admin-section">
+        <h3>📝 留言管理</h3>
+        <div class="admin-stats">
+          <span>共 <strong id="noteCount">0</strong> 条留言</span>
+          <span>存储使用: <strong id="storageUsage">-</strong></span>
+        </div>
+        <div class="admin-note-list" id="adminNoteList">
+          <p class="empty-hint">暂无留言</p>
+        </div>
+      </div>
+
+      <!-- 存储状态 -->
+      <div class="admin-section storage-warning" id="storageWarning" style="display:none;">
+        <h3>⚠️ 存储警告</h3>
+        <p id="storageWarningMsg"></p>
+      </div>
+
+      <!-- 退出登录 -->
+      <div class="admin-section">
+        <button id="logoutBtn" class="btn-neon btn-sm btn-danger">
+          <span>🚪 退出登录</span>
+          <i></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

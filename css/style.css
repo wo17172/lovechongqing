@@ -1,0 +1,1555 @@
+/* ============================================================
+   我心中的重庆 — 赛博山城 & 市井烟火 主样式表
+   风格：8D魔幻 · 赛博朋克 · 复古海报 · 高饱和度
+   ============================================================ */
+
+/* ==================== CSS 变量 & 基础重置 ==================== */
+:root {
+  /* 霓虹色系 */
+  --neon-pink: #ff2d95;
+  --neon-cyan: #00e5ff;
+  --neon-purple: #b347ea;
+  --neon-yellow: #ffd740;
+  --neon-orange: #ff6d3f;
+  --neon-green: #39ff14;
+
+  /* 深色背景 */
+  --dark-bg: #0a0a0f;
+  --dark-surface: rgba(12, 12, 20, 0.92);
+  --dark-card: rgba(15, 15, 25, 0.85);
+
+  /* 文字 */
+  --text-primary: #f0e6ff;
+  --text-secondary: #b0a0cc;
+  --text-muted: #6a6080;
+
+  /* 便利贴 */
+  --sticky-yellow: #ffe066;
+  --sticky-orange: #ffb347;
+  --sticky-pink: #ffb6c1;
+  --sticky-gold: #ffd700;
+
+  /* 间距 */
+  --nav-height: 64px;
+
+  /* 字体 — 优先使用系统自带中文字体，确保国内快速加载 */
+  --font-stack: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ==================== 基础重置 ==================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-stack);
+  background-color: var(--dark-bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 自定义滚动条 — 赛博朋克风格 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-pink), var(--neon-purple));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink));
+}
+
+/* ==================== 导航栏 ==================== */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 1000;
+  background: rgba(8, 8, 16, 0.90);
+  border-bottom: 1px solid rgba(255, 45, 149, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  transition: all 0.3s ease;
+}
+
+/* 导航栏底部霓虹发光条 */
+#navbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--neon-pink),
+    var(--neon-purple),
+    var(--neon-cyan),
+    var(--neon-purple),
+    var(--neon-pink),
+    transparent
+  );
+  animation: navGlow 4s ease-in-out infinite;
+}
+
+@keyframes navGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* 品牌标识 */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  color: var(--neon-cyan);
+  text-shadow:
+    0 0 10px var(--neon-cyan),
+    0 0 30px var(--neon-cyan),
+    0 0 60px var(--neon-cyan);
+  letter-spacing: 4px;
+}
+
+.nav-divider {
+  color: var(--neon-pink);
+  font-weight: 300;
+  opacity: 0.6;
+}
+
+.nav-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+}
+
+/* 导航菜单 */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 8px 16px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 4px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* 导航链接悬停霓虹效果 */
+.nav-menu a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--text-primary);
+  text-shadow: 0 0 12px var(--neon-cyan);
+}
+
+.nav-menu a:hover::before {
+  border-color: var(--neon-cyan);
+  box-shadow:
+    0 0 8px rgba(0, 229, 255, 0.3),
+    inset 0 0 8px rgba(0, 229, 255, 0.05);
+}
+
+/* 当前激活的导航链接 */
+.nav-menu a.active-nav {
+  color: var(--neon-pink) !important;
+  text-shadow: 0 0 12px var(--neon-pink);
+}
+
+.nav-menu a.active-nav::before {
+  border-color: var(--neon-pink);
+  box-shadow:
+    0 0 8px rgba(255, 45, 149, 0.3),
+    inset 0 0 8px rgba(255, 45, 149, 0.05);
+}
+
+/* 导航栏滚动后的阴影增强 */
+#navbar.scrolled {
+  background: rgba(8, 8, 16, 0.95);
+  box-shadow: 0 4px 30px rgba(255, 45, 149, 0.1);
+}
+
+/* 管理链接特殊样式 */
+.nav-admin {
+  color: var(--neon-yellow) !important;
+  border: 1px solid rgba(255, 215, 64, 0.3) !important;
+  margin-left: 8px;
+}
+
+.nav-admin:hover {
+  border-color: var(--neon-yellow) !important;
+  box-shadow: 0 0 15px rgba(255, 215, 64, 0.3) !important;
+  text-shadow: 0 0 12px var(--neon-yellow) !important;
+}
+
+/* 移动端汉堡菜单按钮 */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--neon-cyan);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 6px var(--neon-cyan);
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ==================== 全屏 Section 通用样式 ==================== */
+.section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+  /* GPU 硬件加速 — 提升到独立合成层，大幅减少 fixed 背景滚动重绘 */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/*
+ * 各 Section CSS 抽象画背景
+ * 纯 CSS 绘制：火锅沸腾、老荫茶馆、十八梯、李子坝轻轨穿楼
+ * 本地图片优先级最高，不存在时自动使用 CSS 抽象画
+ */
+#section-eat {
+  /* 🔥 火锅：九宫格红油翻腾、大块辣椒花椒、滚滚蒸汽 */
+  background:
+    /* 本地图片（优先） */
+    url('images/eat.jpg') center/cover no-repeat,
+    /* 蒸汽 — 大团白色烟雾从锅面升起 */
+    radial-gradient(ellipse 200px 300px at 30% 55%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.08) 40%, transparent 75%),
+    radial-gradient(ellipse 160px 260px at 60% 50%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 40%, transparent 75%),
+    radial-gradient(ellipse 180px 280px at 80% 58%, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.05) 40%, transparent 75%),
+    radial-gradient(ellipse 220px 320px at 45% 52%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 35%, transparent 72%),
+    /* 沸腾气泡 — 大小不一的圆形气孔模拟红油沸腾 */
+    radial-gradient(circle 18px at 25% 42%, rgba(255,200,100,0.35) 0%, rgba(200,80,20,0.15) 60%, transparent 80%),
+    radial-gradient(circle 14px at 40% 38%, rgba(255,180,60,0.32) 0%, rgba(200,80,20,0.12) 60%, transparent 80%),
+    radial-gradient(circle 20px at 55% 44%, rgba(255,200,100,0.38) 0%, rgba(200,80,20,0.16) 60%, transparent 80%),
+    radial-gradient(circle 12px at 68% 36%, rgba(255,160,40,0.30) 0%, rgba(180,60,15,0.10) 60%, transparent 80%),
+    radial-gradient(circle 16px at 82% 42%, rgba(255,180,80,0.33) 0%, rgba(200,80,20,0.14) 60%, transparent 80%),
+    radial-gradient(circle 10px at 32% 46%, rgba(255,200,100,0.28) 0%, rgba(180,60,15,0.10) 60%, transparent 80%),
+    radial-gradient(circle 15px at 72% 40%, rgba(255,180,60,0.35) 0%, rgba(200,80,20,0.15) 60%, transparent 80%),
+    /* 干辣椒段 — 大块鲜红色辣椒片 */
+    radial-gradient(ellipse 30px 12px at 20% 32%, #e83417 0%, rgba(220,50,20,0.4) 60%, transparent 80%),
+    radial-gradient(ellipse 35px 14px at 50% 28%, #d42a10 0%, rgba(210,40,15,0.4) 60%, transparent 80%),
+    radial-gradient(ellipse 28px 11px at 75% 34%, #e83417 0%, rgba(220,50,20,0.4) 60%, transparent 80%),
+    radial-gradient(ellipse 25px 10px at 35% 36%, #c5220d 0%, rgba(200,30,10,0.4) 60%, transparent 80%),
+    radial-gradient(ellipse 32px 13px at 62% 30%, #d42a10 0%, rgba(210,40,15,0.4) 60%, transparent 80%),
+    /* 花椒粒 — 深红棕色小圆簇 */
+    radial-gradient(circle 6px at 28% 38%, #5c1010 0%, transparent 70%),
+    radial-gradient(circle 5px at 31% 36%, #4a0c0c 0%, transparent 70%),
+    radial-gradient(circle 6px at 48% 32%, #5c1010 0%, transparent 70%),
+    radial-gradient(circle 7px at 52% 34%, #4a0c0c 0%, transparent 70%),
+    radial-gradient(circle 5px at 70% 38%, #5c1010 0%, transparent 70%),
+    radial-gradient(circle 6px at 78% 36%, #4a0c0c 0%, transparent 70%),
+    /* 蒜瓣 — 白色小圆 */
+    radial-gradient(circle 8px at 42% 40%, rgba(255,250,240,0.45) 0%, rgba(240,230,210,0.15) 60%, transparent 80%),
+    radial-gradient(circle 7px at 60% 42%, rgba(255,250,240,0.40) 0%, rgba(240,230,210,0.12) 60%, transparent 80%),
+    /* 红油基底 — 鲜亮暗红到亮橙红，模拟火锅沸腾的红汤 */
+    linear-gradient(170deg,
+      #2a0808 0%,
+      #4a1010 18%,
+      #8b1a0a 35%,
+      #b82800 48%,
+      #d43200 50%,
+      #b82800 52%,
+      #8b1a0a 65%,
+      #4a1010 82%,
+      #2a0808 100%
+    );
+  background-attachment: fixed;
+}
+
+#section-drink {
+  /* 🍵 老荫茶/交通茶馆：木纹方桌、粗瓷盖碗、琥珀茶汤 */
+  background:
+    /* 本地图片（优先） */
+    url('images/drink.jpg') center/cover no-repeat,
+    /* 盖碗 — 白色瓷盖碗（碗身+碗盖）更大更明显 */
+    radial-gradient(circle 70px at 28% 48%, rgba(255,248,240,0.40) 0%, rgba(245,235,220,0.20) 45%, transparent 65%),
+    radial-gradient(circle 55px at 65% 42%, rgba(255,248,240,0.35) 0%, rgba(245,235,220,0.18) 45%, transparent 65%),
+    /* 碗盖 — 略小的白色椭圆在碗上方 */
+    radial-gradient(ellipse 50px 18px at 26% 40%, rgba(255,250,245,0.38) 0%, rgba(240,230,215,0.15) 50%, transparent 75%),
+    radial-gradient(ellipse 40px 14px at 63% 34%, rgba(255,250,245,0.32) 0%, rgba(240,230,215,0.12) 50%, transparent 75%),
+    /* 茶汤 — 深琥珀色液体在碗中央 */
+    radial-gradient(circle 40px at 28% 50%, rgba(160,85,20,0.55) 0%, rgba(130,65,10,0.25) 50%, transparent 75%),
+    radial-gradient(circle 32px at 65% 44%, rgba(160,85,20,0.50) 0%, rgba(130,65,10,0.22) 50%, transparent 75%),
+    /* 热气 — 弯曲上升的白色烟缕 */
+    radial-gradient(ellipse 16px 100px at 26% 28%, rgba(255,255,255,0.20) 0%, transparent 85%),
+    radial-gradient(ellipse 12px 80px at 30% 25%, rgba(255,255,255,0.15) 0%, transparent 85%),
+    radial-gradient(ellipse 14px 90px at 63% 22%, rgba(255,255,255,0.18) 0%, transparent 85%),
+    /* 木纹纹理 — 加粗加深的横向条纹模拟老木桌 */
+    repeating-linear-gradient(0deg,
+      rgba(90,50,20,0.12) 0px, rgba(90,50,20,0.12) 2px,
+      transparent 2px, transparent 5px
+    ),
+    repeating-linear-gradient(0deg,
+      rgba(60,35,15,0.08) 0px, rgba(60,35,15,0.08) 1px,
+      transparent 1px, transparent 11px
+    ),
+    /* 竖纹 — 交叉纹理更真实 */
+    repeating-linear-gradient(90deg,
+      rgba(50,28,10,0.04) 0px, rgba(50,28,10,0.04) 1px,
+      transparent 1px, transparent 20px
+    ),
+    /* 暖黄灯光基底 */
+    linear-gradient(175deg,
+      #140a04 0%,
+      #201008 22%,
+      #3a1c08 45%,
+      #2a1406 65%,
+      #140a04 100%
+    );
+  background-attachment: fixed;
+}
+
+#section-play {
+  /* 🏮 十八梯：大红灯笼高悬、青石板阶梯、吊脚楼万家灯火 */
+  background:
+    /* 本地图片（优先） */
+    url('images/play.jpg') center/cover no-repeat,
+    /* 灯笼 — 红色大灯笼悬在上方，带强光晕 */
+    radial-gradient(circle 55px at 22% 18%, rgba(255,40,20,0.70) 0%, rgba(255,70,30,0.35) 35%, transparent 60%),
+    radial-gradient(circle 50px at 48% 12%, rgba(255,40,20,0.65) 0%, rgba(255,70,30,0.32) 35%, transparent 60%),
+    radial-gradient(circle 52px at 74% 20%, rgba(255,40,20,0.68) 0%, rgba(255,70,30,0.34) 35%, transparent 60%),
+    /* 灯笼外层光晕 — 温暖红光弥散 */
+    radial-gradient(circle 100px at 22% 18%, rgba(255,100,20,0.25) 0%, transparent 65%),
+    radial-gradient(circle 90px at 48% 12%, rgba(255,100,20,0.22) 0%, transparent 65%),
+    radial-gradient(circle 95px at 74% 20%, rgba(255,100,20,0.24) 0%, transparent 65%),
+    /* 灯笼穗 — 细长三角在灯笼下方 */
+    linear-gradient(180deg, rgba(255,180,30,0.25) 0%, transparent 100%) 22% 22% / 3px 40px no-repeat,
+    linear-gradient(180deg, rgba(255,180,30,0.22) 0%, transparent 100%) 48% 16% / 3px 40px no-repeat,
+    linear-gradient(180deg, rgba(255,180,30,0.24) 0%, transparent 100%) 74% 24% / 3px 40px no-repeat,
+    /* 窗户灯光 — 吊脚楼的窗户网格亮起暖黄光 */
+    radial-gradient(circle 8px at 16% 52%, rgba(255,220,130,0.45) 0%, transparent 75%),
+    radial-gradient(circle 7px at 22% 48%, rgba(255,210,120,0.40) 0%, transparent 75%),
+    radial-gradient(circle 8px at 18% 58%, rgba(255,220,130,0.42) 0%, transparent 75%),
+    radial-gradient(circle 7px at 30% 55%, rgba(255,210,120,0.38) 0%, transparent 75%),
+    radial-gradient(circle 8px at 36% 50%, rgba(255,215,125,0.43) 0%, transparent 75%),
+    radial-gradient(circle 7px at 58% 53%, rgba(255,210,120,0.40) 0%, transparent 75%),
+    radial-gradient(circle 8px at 64% 48%, rgba(255,218,128,0.44) 0%, transparent 75%),
+    radial-gradient(circle 7px at 70% 56%, rgba(255,210,120,0.38) 0%, transparent 75%),
+    radial-gradient(circle 8px at 82% 51%, rgba(255,215,125,0.42) 0%, transparent 75%),
+    radial-gradient(circle 7px at 86% 46%, rgba(255,205,115,0.40) 0%, transparent 75%),
+    /* 青石阶 — 加粗的对角线条纹 */
+    repeating-linear-gradient(12deg,
+      rgba(110,100,90,0.18) 0px, rgba(110,100,90,0.18) 3px,
+      transparent 3px, transparent 16px
+    ),
+    /* 竖向墙缝 */
+    repeating-linear-gradient(95deg,
+      rgba(80,70,60,0.08) 0px, rgba(80,70,60,0.08) 1px,
+      transparent 1px, transparent 50px
+    ),
+    /* 深灰石板基底 */
+    linear-gradient(180deg,
+      #120810 0%,
+      #1c1018 25%,
+      #2d1a25 50%,
+      #1c1018 75%,
+      #120810 100%
+    );
+  background-attachment: fixed;
+}
+
+#section-fun {
+  /* 🚝 李子坝轻轨穿楼：居民楼体、穿楼轨道、列车灯光、都市夜空 */
+  background:
+    /* 本地图片（优先） */
+    url('images/fun.jpg') center/cover no-repeat,
+    /* 大楼左侧 — 深灰居民楼剪影 */
+    linear-gradient(90deg,
+      transparent 10%, rgba(25,30,48,0.45) 10%, rgba(25,30,48,0.45) 35%, transparent 35%
+    ),
+    /* 大楼右侧 — 另一栋楼 */
+    linear-gradient(90deg,
+      transparent 65%, rgba(22,28,44,0.42) 65%, rgba(22,28,44,0.42) 90%, transparent 90%
+    ),
+    /* 楼顶轮廓线 */
+    linear-gradient(0deg,
+      transparent 25%, rgba(35,42,58,0.28) 25%, rgba(35,42,58,0.28) 26%, transparent 26%
+    ),
+    /* 窗户灯光 — 密集的暖白网格 */
+    radial-gradient(circle 5px at 18% 30%, rgba(255,240,180,0.40) 0%, transparent 75%),
+    radial-gradient(circle 5px at 23% 30%, rgba(255,235,175,0.38) 0%, transparent 75%),
+    radial-gradient(circle 5px at 28% 30%, rgba(255,240,180,0.40) 0%, transparent 75%),
+    radial-gradient(circle 5px at 18% 36%, rgba(255,235,175,0.35) 0%, transparent 75%),
+    radial-gradient(circle 5px at 23% 36%, rgba(255,240,180,0.42) 0%, transparent 75%),
+    radial-gradient(circle 5px at 28% 36%, rgba(255,235,175,0.36) 0%, transparent 75%),
+    radial-gradient(circle 5px at 18% 42%, rgba(255,240,180,0.38) 0%, transparent 75%),
+    radial-gradient(circle 5px at 23% 42%, rgba(255,235,175,0.40) 0%, transparent 75%),
+    radial-gradient(circle 5px at 28% 42%, rgba(255,240,180,0.38) 0%, transparent 75%),
+    radial-gradient(circle 5px at 70% 28%, rgba(255,235,175,0.40) 0%, transparent 75%),
+    radial-gradient(circle 5px at 75% 28%, rgba(255,240,180,0.38) 0%, transparent 75%),
+    radial-gradient(circle 5px at 80% 28%, rgba(255,235,175,0.40) 0%, transparent 75%),
+    radial-gradient(circle 5px at 70% 34%, rgba(255,240,180,0.36) 0%, transparent 75%),
+    radial-gradient(circle 5px at 75% 34%, rgba(255,235,175,0.42) 0%, transparent 75%),
+    radial-gradient(circle 5px at 80% 34%, rgba(255,240,180,0.38) 0%, transparent 75%),
+    radial-gradient(circle 5px at 70% 40%, rgba(255,235,175,0.38) 0%, transparent 75%),
+    radial-gradient(circle 5px at 75% 40%, rgba(255,240,180,0.40) 0%, transparent 75%),
+    radial-gradient(circle 5px at 80% 40%, rgba(255,235,175,0.36) 0%, transparent 75%),
+    /* 轻轨轨道 — 横向贯穿的亮青色双轨 */
+    linear-gradient(0deg,
+      transparent 51%, rgba(0,210,255,0.40) 51%,
+      rgba(0,210,255,0.40) 52.5%, transparent 52.5%,
+      transparent 47.5%, rgba(0,210,255,0.35) 47.5%,
+      rgba(0,210,255,0.35) 49%, transparent 49%
+    ),
+    /* 列车车身 — 亮白青色长方形光斑（车头灯+车厢） */
+    radial-gradient(ellipse 60px 16px at 42% 50%, rgba(200,240,255,0.60) 0%, rgba(0,210,255,0.30) 45%, transparent 75%),
+    radial-gradient(ellipse 50px 12px at 55% 50%, rgba(190,235,255,0.50) 0%, rgba(0,200,255,0.22) 45%, transparent 75%),
+    /* 车头大灯 — 更亮更小的光斑 */
+    radial-gradient(circle 10px at 35% 50%, rgba(255,255,255,0.70) 0%, rgba(220,245,255,0.30) 50%, transparent 80%),
+    /* 都市夜空基底 */
+    linear-gradient(180deg,
+      #020a14 0%,
+      #051022 18%,
+      #0a1835 38%,
+      #0c1d42 50%,
+      #0a1835 62%,
+      #051022 82%,
+      #020a14 100%
+    );
+  background-attachment: fixed;
+}
+
+#section-wall {
+  /* 📝 留言墙：山城夜景全景、万家灯火、江面倒影、远山轮廓 */
+  background:
+    /* 本地图片（优先） */
+    url('images/wall.jpg') center/cover no-repeat,
+    /* 近处灯火 — 密集的高亮金色光点 */
+    radial-gradient(circle 4px at 16% 28%, rgba(255,210,110,0.45) 0%, transparent 80%),
+    radial-gradient(circle 3px at 23% 22%, rgba(255,200,100,0.42) 0%, transparent 80%),
+    radial-gradient(circle 4px at 30% 30%, rgba(255,210,110,0.44) 0%, transparent 80%),
+    radial-gradient(circle 3px at 38% 20%, rgba(255,195,95,0.40) 0%, transparent 80%),
+    radial-gradient(circle 4px at 45% 28%, rgba(255,210,110,0.46) 0%, transparent 80%),
+    radial-gradient(circle 3px at 52% 24%, rgba(255,200,100,0.42) 0%, transparent 80%),
+    radial-gradient(circle 4px at 60% 30%, rgba(255,210,110,0.44) 0%, transparent 80%),
+    radial-gradient(circle 3px at 68% 22%, rgba(255,195,95,0.40) 0%, transparent 80%),
+    radial-gradient(circle 4px at 76% 28%, rgba(255,210,110,0.45) 0%, transparent 80%),
+    radial-gradient(circle 3px at 84% 24%, rgba(255,200,100,0.42) 0%, transparent 80%),
+    /* 中景灯火 — 稍暗稍小的光点 */
+    radial-gradient(circle 3px at 20% 35%, rgba(255,190,80,0.35) 0%, transparent 80%),
+    radial-gradient(circle 2px at 28% 32%, rgba(255,185,75,0.32) 0%, transparent 80%),
+    radial-gradient(circle 3px at 42% 36%, rgba(255,190,80,0.34) 0%, transparent 80%),
+    radial-gradient(circle 2px at 55% 33%, rgba(255,185,75,0.30) 0%, transparent 80%),
+    radial-gradient(circle 3px at 66% 37%, rgba(255,190,80,0.36) 0%, transparent 80%),
+    radial-gradient(circle 2px at 78% 34%, rgba(255,185,75,0.32) 0%, transparent 80%),
+    /* 洪崖洞区域 — 一片集中的暖金色灯光 */
+    radial-gradient(ellipse 80px 35px at 35% 42%, rgba(255,180,50,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 60px 25px at 38% 44%, rgba(255,160,30,0.28) 0%, transparent 70%),
+    /* 江面倒影 — 底部大面积模糊暖光 */
+    radial-gradient(ellipse 300px 60px at 50% 88%, rgba(255,170,40,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 200px 40px at 35% 90%, rgba(255,190,60,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 180px 35px at 65% 89%, rgba(255,180,50,0.15) 0%, transparent 65%),
+    /* 远山轮廓 — 深色山形剪影 */
+    linear-gradient(180deg,
+      transparent 0%, transparent 55%,
+      rgba(4,2,10,0.50) 65%, rgba(4,2,10,0.70) 72%,
+      rgba(6,3,14,0.55) 78%, rgba(4,2,10,0.75) 85%,
+      rgba(3,1,8,0.85) 100%
+    ),
+    /* 夜色基底 — 深蓝紫夜空 */
+    linear-gradient(180deg,
+      #030510 0%,
+      #060a1e 25%,
+      #090f2e 45%,
+      #0b1238 50%,
+      #090f2e 55%,
+      #060a1e 75%,
+      #030510 100%
+    );
+  background-attachment: fixed;
+}
+
+/* 深色遮罩层 — 确保文字可读 */
+.section-overlay {
+  position: absolute;
+  inset: 0;
+  /* 降低遮罩透明度，让背景 CSS 画透出来 */
+  background: linear-gradient(
+    160deg,
+    rgba(5, 2, 15, 0.50) 0%,
+    rgba(15, 5, 25, 0.40) 40%,
+    rgba(2, 8, 20, 0.55) 100%
+  );
+  z-index: 1;
+}
+
+/* 赛博朋克网格线叠加层 */
+.section-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* 主内容区 */
+.section-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 800px;
+  padding: 32px 40px;
+  /* 文字区域半透明暗色底衬 */
+  background: rgba(5, 3, 15, 0.55);
+  border-radius: 16px;
+}
+
+/* 编号标签 */
+.section-tag {
+  display: inline-block;
+  padding: 6px 20px;
+  font-size: 0.75rem;
+  letter-spacing: 6px;
+  color: var(--neon-cyan);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 2px;
+  margin-bottom: 32px;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+}
+
+/* 标题样式 */
+.section-title {
+  font-weight: 900;
+  margin-bottom: 28px;
+}
+
+.title-line {
+  display: block;
+  font-size: 3.5rem;
+  line-height: 1.2;
+  letter-spacing: 8px;
+}
+
+.title-line:first-child {
+  color: var(--text-primary);
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.15);
+}
+
+/* 霓虹发光标题 */
+.title-neon {
+  font-size: 5rem !important;
+  color: var(--neon-pink);
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px var(--neon-pink),
+    0 0 82px var(--neon-pink),
+    0 0 92px var(--neon-pink),
+    0 0 102px var(--neon-pink),
+    0 0 151px var(--neon-pink);
+  animation: neonFlicker 1.5s infinite alternate;
+}
+
+/* 霓虹闪烁动画 */
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 7px #fff,
+      0 0 10px #fff,
+      0 0 21px #fff,
+      0 0 42px var(--neon-pink),
+      0 0 82px var(--neon-pink),
+      0 0 92px var(--neon-pink),
+      0 0 102px var(--neon-pink),
+      0 0 151px var(--neon-pink);
+  }
+  20%, 24%, 55% {
+    text-shadow:
+      0 0 4px #fff,
+      0 0 7px #fff,
+      0 0 13px #fff,
+      0 0 24px var(--neon-pink),
+      0 0 50px var(--neon-pink),
+      0 0 70px var(--neon-pink);
+  }
+}
+
+/* 描述文字 */
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  line-height: 2;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  /* 文字阴影确保在背景画上清晰可读 */
+  text-shadow: 0 1px 8px rgba(0,0,0,0.7), 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* 图标列表 */
+.section-icons {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  background: rgba(255, 45, 149, 0.08);
+  border: 1px solid rgba(255, 45, 149, 0.2);
+  border-radius: 8px;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+.icon-item:hover {
+  background: rgba(255, 45, 149, 0.18);
+  border-color: var(--neon-pink);
+  transform: translateY(-6px);
+  box-shadow:
+    0 8px 32px rgba(255, 45, 149, 0.25),
+    0 0 0 1px rgba(255, 45, 149, 0.4);
+}
+
+.icon-emoji {
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+}
+
+.icon-item:hover .icon-emoji {
+  transform: scale(1.2);
+}
+
+.icon-item span:last-child {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* 滚动指示器 */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scroll-indicator span {
+  display: block;
+  width: 2px;
+  height: 24px;
+  background: var(--neon-cyan);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--neon-cyan);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+.scroll-indicator span:nth-child(2) {
+  animation-delay: 0.3s;
+  height: 16px;
+  opacity: 0.6;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.5); }
+}
+
+/* 移除最后一个 Section 的滚动指示器 */
+.section-wall .scroll-indicator {
+  display: none;
+}
+
+/* ==================== 每个 Section 的独特霓虹色 ==================== */
+#section-eat .title-neon {
+  color: var(--neon-orange);
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px var(--neon-orange),
+    0 0 82px var(--neon-orange),
+    0 0 92px var(--neon-orange),
+    0 0 151px var(--neon-orange);
+}
+#section-eat .section-tag { color: var(--neon-orange); border-color: rgba(255, 109, 63, 0.3); text-shadow: 0 0 8px rgba(255, 109, 63, 0.5); }
+#section-eat .icon-item { background: rgba(255, 109, 63, 0.08); border-color: rgba(255, 109, 63, 0.15); }
+#section-eat .icon-item:hover { border-color: var(--neon-orange); box-shadow: 0 8px 32px rgba(255, 109, 63, 0.2), 0 0 0 1px rgba(255, 109, 63, 0.3); }
+
+#section-drink .title-neon {
+  color: var(--neon-green);
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px var(--neon-green),
+    0 0 82px var(--neon-green),
+    0 0 92px var(--neon-green),
+    0 0 151px var(--neon-green);
+}
+#section-drink .section-tag { color: var(--neon-green); border-color: rgba(57, 255, 20, 0.3); text-shadow: 0 0 8px rgba(57, 255, 20, 0.5); }
+#section-drink .icon-item { background: rgba(57, 255, 20, 0.06); border-color: rgba(57, 255, 20, 0.15); }
+#section-drink .icon-item:hover { border-color: var(--neon-green); box-shadow: 0 8px 32px rgba(57, 255, 20, 0.15), 0 0 0 1px rgba(57, 255, 20, 0.3); }
+
+#section-play .title-neon {
+  color: var(--neon-purple);
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px var(--neon-purple),
+    0 0 82px var(--neon-purple),
+    0 0 92px var(--neon-purple),
+    0 0 151px var(--neon-purple);
+}
+#section-play .section-tag { color: var(--neon-purple); border-color: rgba(179, 71, 234, 0.3); text-shadow: 0 0 8px rgba(179, 71, 234, 0.5); }
+#section-play .icon-item { background: rgba(179, 71, 234, 0.07); border-color: rgba(179, 71, 234, 0.15); }
+#section-play .icon-item:hover { border-color: var(--neon-purple); box-shadow: 0 8px 32px rgba(179, 71, 234, 0.2), 0 0 0 1px rgba(179, 71, 234, 0.3); }
+
+#section-fun .title-neon {
+  color: var(--neon-cyan);
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px var(--neon-cyan),
+    0 0 82px var(--neon-cyan),
+    0 0 92px var(--neon-cyan),
+    0 0 151px var(--neon-cyan);
+}
+#section-fun .section-tag { color: var(--neon-cyan); border-color: rgba(0, 229, 255, 0.3); }
+#section-fun .icon-item { background: rgba(0, 229, 255, 0.06); border-color: rgba(0, 229, 255, 0.15); }
+#section-fun .icon-item:hover { border-color: var(--neon-cyan); box-shadow: 0 8px 32px rgba(0, 229, 255, 0.2), 0 0 0 1px rgba(0, 229, 255, 0.3); }
+
+/* ==================== 霓虹按钮 ==================== */
+.btn-neon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-stack);
+  color: var(--text-primary);
+  background: rgba(255, 45, 149, 0.12);
+  border: 1px solid var(--neon-pink);
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.btn-neon i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-neon:hover {
+  background: rgba(255, 45, 149, 0.22);
+  color: #fff;
+  box-shadow:
+    0 0 20px rgba(255, 45, 149, 0.4),
+    0 0 60px rgba(255, 45, 149, 0.15),
+    inset 0 0 20px rgba(255, 45, 149, 0.05);
+  transform: translateY(-2px);
+}
+
+.btn-neon:active {
+  transform: translateY(0);
+}
+
+.btn-neon.btn-sm {
+  padding: 8px 20px;
+  font-size: 0.85rem;
+}
+
+.btn-neon.btn-danger {
+  border-color: #ff4444;
+  background: rgba(255, 68, 68, 0.12);
+}
+
+.btn-neon.btn-danger:hover {
+  background: rgba(255, 68, 68, 0.25);
+  box-shadow:
+    0 0 20px rgba(255, 68, 68, 0.4),
+    0 0 60px rgba(255, 68, 68, 0.15);
+}
+
+/* ==================== 便利贴留言墙 ==================== */
+.section-wall {
+  min-height: 100vh;
+  height: auto;
+  padding: 100px 0 60px;
+}
+
+.wall-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.wall-title {
+  font-weight: 900;
+  margin-bottom: 40px;
+}
+
+.wall-title .title-line {
+  font-size: 2.5rem;
+}
+
+.wall-title .title-neon {
+  font-size: 3.5rem !important;
+}
+
+/* 留言表单 */
+.wall-form-wrapper {
+  margin-bottom: 50px;
+}
+
+.wall-form {
+  background: rgba(15, 15, 25, 0.92);
+  border: 1px solid rgba(255, 45, 149, 0.2);
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.form-row-bottom {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.wall-form input,
+.wall-form textarea {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: var(--font-stack);
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.wall-form textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.wall-form input:focus,
+.wall-form textarea:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+}
+
+.wall-form input::placeholder,
+.wall-form textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* 便利贴展示墙 */
+.wall-board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 0;
+  min-height: 200px;
+}
+
+/* 单张便利贴 */
+.sticky-note {
+  position: relative;
+  width: 200px;
+  min-height: 160px;
+  padding: 20px 16px 36px;
+  box-shadow:
+    2px 3px 10px rgba(0, 0, 0, 0.3),
+    0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: default;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+  z-index: 1;
+  /* 默认黄色便利贴 */
+  background: linear-gradient(160deg, #fff9c4, #ffe082);
+  color: #3e2723;
+  font-family: 'Noto Sans SC', 'KaiTi', '楷体', serif;
+}
+
+/* 便利贴折角效果 */
+.sticky-note::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 20px 20px 0;
+  border-color: rgba(0, 0, 0, 0.08) transparent transparent transparent;
+}
+
+/* 便利贴颜色变体 */
+.sticky-note.color-yellow { background: linear-gradient(160deg, #fffde7, #ffe082); }
+.sticky-note.color-orange  { background: linear-gradient(160deg, #fff3e0, #ffcc80); color: #4e342e; }
+.sticky-note.color-pink    { background: linear-gradient(160deg, #fce4ec, #f8bbd0); color: #4a1525; }
+.sticky-note.color-gold    { background: linear-gradient(160deg, #fff8e1, #ffe57f); color: #4e342e; }
+.sticky-note.color-coral   { background: linear-gradient(160deg, #fde8e8, #f7a8b0); color: #3e1a1a; }
+
+/* 便利贴悬停 — 浮起效果 */
+.sticky-note:hover {
+  transform: translateY(-10px) rotate(0deg) scale(1.08) !important;
+  box-shadow:
+    4px 12px 30px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(255, 45, 149, 0.15);
+  z-index: 100 !important;
+}
+
+/* 便利贴内容 */
+.sticky-note .note-author {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.sticky-note .note-title {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.sticky-note .note-content {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.sticky-note .note-time {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 0.65rem;
+  opacity: 0.5;
+}
+
+/* 管理员删除按钮 */
+.sticky-note .note-delete {
+  display: none;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff1744;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 23, 68, 0.4);
+  transition: all 0.2s ease;
+  z-index: 200;
+}
+
+.sticky-note.admin-mode .note-delete {
+  display: block;
+}
+
+.sticky-note .note-delete:hover {
+  background: #d50000;
+  transform: scale(1.2);
+  box-shadow: 0 4px 16px rgba(255, 23, 68, 0.6);
+}
+
+/* 空状态提示 */
+.empty-notes {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  padding: 60px 0;
+  opacity: 0.6;
+}
+
+/* ==================== 管理后台页面样式 ==================== */
+.admin-body {
+  background: var(--dark-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 粒子背景画布 */
+#adminCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.admin-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+/* 返回首页链接 */
+.back-home {
+  display: inline-block;
+  color: var(--neon-cyan);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 32px;
+  transition: all 0.3s ease;
+}
+
+.back-home:hover {
+  text-shadow: 0 0 12px var(--neon-cyan);
+  transform: translateX(-4px);
+}
+
+/* 管理面板卡片 */
+.admin-panel {
+  background: var(--dark-card);
+  border: 1px solid rgba(255, 45, 149, 0.18);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 24px;
+}
+
+/* 面板顶部霓虹发光线 */
+.admin-panel::before {
+  content: '';
+  display: block;
+  height: 2px;
+  margin-bottom: 32px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--neon-pink),
+    var(--neon-purple),
+    var(--neon-cyan),
+    transparent
+  );
+}
+
+.admin-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.admin-header h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.admin-header h1 .title-neon {
+  font-size: 2rem !important;
+  color: var(--neon-pink);
+  text-shadow:
+    0 0 7px var(--neon-pink),
+    0 0 20px var(--neon-pink),
+    0 0 40px var(--neon-pink);
+}
+
+.admin-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* 管理区块 */
+.admin-section {
+  margin-bottom: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-section h3 {
+  font-size: 1rem;
+  color: var(--neon-cyan);
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+/* 表单元素 */
+.admin-form .input-group {
+  margin-bottom: 16px;
+}
+
+.admin-form label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.admin-form input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: var(--font-stack);
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.admin-form input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+}
+
+.admin-form input::placeholder {
+  color: var(--text-muted);
+}
+
+/* 错误/成功提示 */
+.form-error {
+  color: #ff4444;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  min-height: 20px;
+}
+
+.form-success {
+  color: var(--neon-green);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  min-height: 20px;
+}
+
+/* 统计信息 */
+.admin-stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.admin-stats strong {
+  color: var(--neon-yellow);
+}
+
+/* 留言列表 */
+.admin-note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.admin-note-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.2s ease;
+}
+
+.admin-note-item:hover {
+  border-color: rgba(255, 45, 149, 0.2);
+}
+
+.admin-note-item .note-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-note-item .note-info strong {
+  display: block;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-note-item .note-info span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.admin-note-item .btn-delete {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-family: var(--font-stack);
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.admin-note-item .btn-delete:hover {
+  background: rgba(255, 68, 68, 0.25);
+  box-shadow: 0 0 12px rgba(255, 68, 68, 0.3);
+}
+
+.empty-hint {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 30px 0;
+  font-size: 0.9rem;
+}
+
+/* 存储警告 */
+.storage-warning {
+  background: rgba(255, 152, 0, 0.08);
+  border: 1px solid rgba(255, 152, 0, 0.3) !important;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 0;
+}
+
+.storage-warning h3 {
+  color: #ff9800 !important;
+}
+
+.storage-warning p {
+  font-size: 0.85rem;
+  color: #ffcc80;
+}
+
+/* ==================== 响应式设计 ==================== */
+
+/* 平板 (768px - 1024px) */
+@media (max-width: 1024px) {
+  .title-line {
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+  }
+
+  .title-neon {
+    font-size: 3.5rem !important;
+  }
+
+  .section-icons {
+    gap: 16px;
+  }
+
+  .icon-item {
+    padding: 12px 14px;
+  }
+
+  .wall-title .title-line {
+    font-size: 2rem;
+  }
+
+  .wall-title .title-neon {
+    font-size: 2.8rem !important;
+  }
+}
+
+/* 手机 (≤ 768px) */
+@media (max-width: 768px) {
+  /* 导航栏自适应 */
+  #navbar {
+    padding: 0 20px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    max-width: 320px;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(8, 8, 16, 0.97);
+    border-left: 1px solid rgba(255, 45, 149, 0.2);
+    padding: 40px 20px;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-menu a {
+    font-size: 1.05rem;
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .nav-admin {
+    margin-left: 0;
+    margin-top: 12px;
+  }
+
+  /* 标题缩小 */
+  .title-line {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+  }
+
+  .title-neon {
+    font-size: 2.5rem !important;
+  }
+
+  .section-content {
+    padding: 20px 16px;
+    border-radius: 10px;
+  }
+
+  .section-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .section-desc br {
+    display: none;
+  }
+
+  .section-icons {
+    gap: 10px;
+  }
+
+  .icon-item {
+    padding: 10px 12px;
+    gap: 4px;
+  }
+
+  .icon-emoji {
+    font-size: 1.5rem;
+  }
+
+  .icon-item span:last-child {
+    font-size: 0.75rem;
+  }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    padding: 4px 14px;
+  }
+
+  /* 留言墙移动端 */
+  .wall-title .title-line {
+    font-size: 1.5rem;
+  }
+
+  .wall-title .title-neon {
+    font-size: 2rem !important;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .wall-form {
+    padding: 18px;
+  }
+
+  .form-row-bottom {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .btn-neon {
+    justify-content: center;
+  }
+
+  .sticky-note {
+    width: 150px;
+    min-height: 130px;
+    padding: 14px 12px 30px;
+  }
+
+  /* 管理后台 */
+  .admin-panel {
+    padding: 24px 18px;
+  }
+
+  .admin-stats {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* 小手机 (≤ 480px) */
+@media (max-width: 480px) {
+  .title-line {
+    font-size: 1.5rem;
+  }
+
+  .title-neon {
+    font-size: 2rem !important;
+  }
+
+  .section-icons {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-item {
+    width: 160px;
+  }
+
+  .sticky-note {
+    width: 130px;
+    min-height: 110px;
+    padding: 12px 10px 28px;
+    font-size: 0.75rem;
+  }
+
+  .wall-container {
+    padding: 0 12px;
+  }
+}
+
+/* ==================== 针对移动端禁用 fixed 背景（iOS Safari 兼容性） ==================== */
+@media (max-width: 768px) {
+  .section {
+    background-attachment: scroll !important;
+  }
+}
+
+/* ==================== 便利贴入场动画 ==================== */
+.sticky-note {
+  animation: noteIn 0.5s cubic-bezier(0.25, 0.8, 0.25, 1.2) both;
+}
+
+@keyframes noteIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(40px) rotate(15deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(var(--note-rotate, 0deg));
+  }
+}
+
+/* 删除动画 */
+.sticky-note.removing {
+  animation: noteOut 0.3s ease-in forwards;
+}
+
+@keyframes noteOut {
+  to {
+    opacity: 0;
+    transform: scale(0.3) rotate(30deg);
+  }
+}

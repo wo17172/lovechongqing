@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我心中的重庆 - 赛博山城</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 使用系统自带中文字体，避免 Google Fonts 被墙导致加载超时 -->
+  <!-- jQuery CDN — 使用国内镜像提速 -->
+  <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+  <!-- ==================== 固定导航栏 ==================== -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">山城</span>
+      <span class="nav-divider">|</span>
+      <span class="nav-subtitle">CHONGQING</span>
+    </div>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#section-eat" data-nav="eat">🍲 吃在重庆</a></li>
+      <li><a href="#section-drink" data-nav="drink">🍵 喝在重庆</a></li>
+      <li><a href="#section-play" data-nav="play">🎡 玩在重庆</a></li>
+      <li><a href="#section-fun" data-nav="fun">🚠 乐在重庆</a></li>
+      <li><a href="#section-wall" data-nav="wall">📝 留言墙</a></li>
+      <li><a href="admin.html" class="nav-admin">⚙️ 管理</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== 主容器 ==================== -->
+  <main id="fullpage">
+
+    <!-- ========== Section 1: 吃在重庆 ========== -->
+    <section id="section-eat" class="section" data-bg="eat">
+      <div class="section-overlay"></div>
+      <div class="section-grid"></div>
+      <div class="section-content">
+        <span class="section-tag">CHONGQING · 01</span>
+        <h1 class="section-title">
+          <span class="title-line">吃在</span>
+          <span class="title-line title-neon">重庆</span>
+        </h1>
+        <p class="section-desc">
+          九宫格火锅沸腾着江湖，翻滚的红汤里藏着山城的豪爽。<br>
+          从街头串串香到巷尾酸辣粉，每一口都是味蕾在雾都的冒险。
+        </p>
+        <div class="section-icons">
+          <div class="icon-item">
+            <span class="icon-emoji">🫕</span>
+            <span>火锅</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🥘</span>
+            <span>串串香</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🍜</span>
+            <span>小面</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🦐</span>
+            <span>江湖菜</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span></span>
+        <span></span>
+      </div>
+    </section>
+
+    <!-- ========== Section 2: 喝在重庆 ========== -->
+    <section id="section-drink" class="section" data-bg="drink">
+      <div class="section-overlay"></div>
+      <div class="section-grid"></div>
+      <div class="section-content">
+        <span class="section-tag">CHONGQING · 02</span>
+        <h1 class="section-title">
+          <span class="title-line">喝在</span>
+          <span class="title-line title-neon">重庆</span>
+        </h1>
+        <p class="section-desc">
+          交通茶馆里一盏盖碗茶，泡出了老重庆的慢时光。<br>
+          南山泉水鸡配一壶江小白，霓虹灯下的微醺夜话，醉了山城多少往事。
+        </p>
+        <div class="section-icons">
+          <div class="icon-item">
+            <span class="icon-emoji">🍵</span>
+            <span>盖碗茶</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🍶</span>
+            <span>江小白</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🧋</span>
+            <span>一只酸奶牛</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🧊</span>
+            <span>冰粉凉虾</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span></span>
+        <span></span>
+      </div>
+    </section>
+
+    <!-- ========== Section 3: 玩在重庆 ========== -->
+    <section id="section-play" class="section" data-bg="play">
+      <div class="section-overlay"></div>
+      <div class="section-grid"></div>
+      <div class="section-content">
+        <span class="section-tag">CHONGQING · 03</span>
+        <h1 class="section-title">
+          <span class="title-line">玩在</span>
+          <span class="title-line title-neon">重庆</span>
+        </h1>
+        <p class="section-desc">
+          洪崖洞的灯火在夜色中苏醒，如梦似幻的吊脚楼倒映江面。<br>
+          李子坝轻轨穿楼而过，把8D魔幻写进每个游客的惊叹声中。
+        </p>
+        <div class="section-icons">
+          <div class="icon-item">
+            <span class="icon-emoji">🏯</span>
+            <span>洪崖洞</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🚇</span>
+            <span>轻轨穿楼</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🏛️</span>
+            <span>磁器口</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🌉</span>
+            <span>千厮门大桥</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span></span>
+        <span></span>
+      </div>
+    </section>
+
+    <!-- ========== Section 4: 乐在重庆 ========== -->
+    <section id="section-fun" class="section" data-bg="fun">
+      <div class="section-overlay"></div>
+      <div class="section-grid"></div>
+      <div class="section-content">
+        <span class="section-tag">CHONGQING · 04</span>
+        <h1 class="section-title">
+          <span class="title-line">乐在</span>
+          <span class="title-line title-neon">重庆</span>
+        </h1>
+        <p class="section-desc">
+          长江索道横跨两岸，在晨雾与暮色间穿梭，像一条流动的城市脉搏。<br>
+          南山一棵树俯瞰整座山城，万家灯火如星河洒落，说不尽的浪漫与辽阔。
+        </p>
+        <div class="section-icons">
+          <div class="icon-item">
+            <span class="icon-emoji">🚠</span>
+            <span>长江索道</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🌃</span>
+            <span>一棵树</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🎭</span>
+            <span>川剧变脸</span>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">🛍️</span>
+            <span>解放碑</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Section 5: 便利贴留言墙 ========== -->
+    <section id="section-wall" class="section section-wall" data-bg="wall">
+      <div class="section-overlay"></div>
+      <div class="section-grid"></div>
+      <div class="wall-container">
+        <span class="section-tag">CHONGQING · 留言墙</span>
+        <h2 class="wall-title">
+          <span class="title-line">留下你的</span>
+          <span class="title-line title-neon">山城记忆</span>
+        </h2>
+
+        <!-- 留言表单 -->
+        <div class="wall-form-wrapper">
+          <form id="noteForm" class="wall-form">
+            <div class="form-row">
+              <input type="text" id="noteAuthor" placeholder="你的名字" maxlength="20" required autocomplete="off">
+              <input type="text" id="noteTitle" placeholder="想说的话…" maxlength="30" required autocomplete="off">
+            </div>
+            <textarea id="noteContent" placeholder="写下你对重庆的回忆、感受或期待吧..." maxlength="200" rows="3"></textarea>
+            <div class="form-row form-row-bottom">
+              <span class="form-hint" id="charCount">0 / 200</span>
+              <button type="submit" class="btn-neon">
+                <span>📌 贴上留言</span>
+                <i></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 便利贴展示墙 -->
+        <div class="wall-board" id="noteWall">
+          <!-- 便利贴由JS动态渲染 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== JS脚本 ==================== -->
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
